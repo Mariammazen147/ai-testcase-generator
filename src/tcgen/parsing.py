@@ -31,6 +31,7 @@ class Story:
     title: str
     narrative: str = ""
     criteria: list[AcceptanceCriterion] = field(default_factory=list)
+    text: str = ""  # the original story, passed unchanged to LLM prompts
 
 
 def parse_story(text: str) -> Story:
@@ -43,7 +44,7 @@ def parse_story(text: str) -> Story:
     items = _collect_items(criteria_lines)
     criteria = [_to_criterion(f"AC-{n}", item) for n, item in enumerate(items, start=1)]
     narrative = " ".join(line.strip() for line in narrative_lines if line.strip())
-    return Story(title=title, narrative=narrative, criteria=criteria)
+    return Story(title=title, narrative=narrative, criteria=criteria, text=text.strip())
 
 
 def _clean(text: str) -> str:

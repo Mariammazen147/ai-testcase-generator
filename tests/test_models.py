@@ -14,8 +14,9 @@ from tcgen.models import (
 
 
 def make_case(case_id: str, ref: str | None) -> TestCase:
-    return TestCase(id=case_id, title="A case", steps=["Do it"], expected_result="Done",
-                    requirement_ref=ref)
+    return TestCase(
+        id=case_id, title="A case", steps=["Do it"], expected_result="Done", requirement_ref=ref
+    )
 
 
 def test_draft_normalises_llm_style_values():
@@ -74,7 +75,10 @@ def test_suite_coverage_is_derived_from_cases():
     suite = TestSuite(
         title="Login",
         story="...",
-        criteria=[AcceptanceCriterion(id="AC-1", text="a"), AcceptanceCriterion(id="AC-2", text="b")],
+        criteria=[
+            AcceptanceCriterion(id="AC-1", text="a"),
+            AcceptanceCriterion(id="AC-2", text="b"),
+        ],
         cases=[make_case("TC-001", "AC-1"), make_case("TC-002", "AC-1"), make_case("TC-003", None)],
     )
     rows = {row.criterion_id: row for row in suite.coverage}
@@ -89,8 +93,12 @@ def test_suite_coverage_is_derived_from_cases():
 
 
 def test_suite_round_trips_through_json_including_computed_fields():
-    suite = TestSuite(title="t", story="s", criteria=[AcceptanceCriterion(id="AC-1", text="a")],
-                      cases=[make_case("TC-001", "AC-1")])
+    suite = TestSuite(
+        title="t",
+        story="s",
+        criteria=[AcceptanceCriterion(id="AC-1", text="a")],
+        cases=[make_case("TC-001", "AC-1")],
+    )
     data = suite.model_dump(mode="json")
     assert data["coverage_percent"] == 100.0
     assert TestSuite.model_validate(data) == suite

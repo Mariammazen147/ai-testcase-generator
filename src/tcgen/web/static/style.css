@@ -1,0 +1,34 @@
+:root { --accent: #1f4e78; --border: #d0d7de; --missing: #f8cbad; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2328; background: #f6f8fa; }
+header { background: var(--accent); color: #fff; padding: 1rem 2rem; }
+header h1 { margin: 0 0 .25rem; font-size: 1.4rem; }
+header p { margin: 0; opacity: .85; }
+main { display: grid; grid-template-columns: 3fr 1fr; gap: 1rem; padding: 1rem 2rem; }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 1rem; }
+#result-panel { grid-column: 1 / -1; }
+.hidden { display: none; }
+label { font-weight: 600; }
+textarea, select, input { font: inherit; border: 1px solid var(--border); border-radius: 4px; padding: .3rem; }
+#story { width: 100%; margin: .5rem 0; font-family: ui-monospace, monospace; }
+.row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.spread { justify-content: space-between; align-items: flex-start; }
+.actions { display: flex; gap: .5rem; }
+button { font: inherit; padding: .4rem .9rem; border: 0; border-radius: 4px; background: var(--accent); color: #fff; cursor: pointer; }
+button.secondary { background: #e7ecf1; color: #1f2328; }
+button.danger { background: transparent; color: #b42318; padding: .2rem .4rem; }
+button:disabled { opacity: .6; cursor: wait; }
+#status.error { color: #b42318; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .9rem; }
+th, td { border: 1px solid var(--border); padding: .25rem; vertical-align: top; text-align: left; }
+th { background: var(--accent); color: #fff; }
+td textarea, td input, td select { width: 100%; min-width: 7rem; }
+td textarea { min-height: 4.5rem; }
+td.id { white-space: nowrap; font-weight: 600; }
+tr.missing td { background: var(--missing); }
+#history { list-style: none; padding: 0; margin: 0; }
+#history li { padding: .4rem 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+#history li:hover { color: var(--accent); }
+#history small { display: block; color: #57606a; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }

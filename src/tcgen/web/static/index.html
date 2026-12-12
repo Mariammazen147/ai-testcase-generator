@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Test Case Generator</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>AI Test Case Generator</h1>
+    <p>Paste a user story, generate test cases, review and edit them, then export.</p>
+  </header>
+
+  <main>
+    <section class="panel" id="input-panel">
+      <label for="story">User story with acceptance criteria</label>
+      <textarea id="story" rows="14" placeholder="# Title&#10;&#10;As a ... I want ... so that ...&#10;&#10;## Acceptance Criteria&#10;1. Given ..., when ..., then ...&#10;2. Amount must be between 10 and 50,000 EGP."></textarea>
+      <div class="row">
+        <label for="provider">Provider</label>
+        <select id="provider"></select>
+        <button id="sample" type="button" class="secondary">Load sample</button>
+        <button id="generate" type="button">Generate</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section class="panel" id="history-panel">
+      <h2>Saved suites</h2>
+      <ul id="history"></ul>
+    </section>
+
+    <section class="panel hidden" id="result-panel">
+      <div class="row spread">
+        <div>
+          <h2 id="suite-title"></h2>
+          <p id="suite-meta"></p>
+          <ul id="suite-notes"></ul>
+        </div>
+        <div class="actions">
+          <button id="add-case" type="button" class="secondary">Add case</button>
+          <button id="save" type="button">Save</button>
+          <select id="export-format" aria-label="Export format"></select>
+          <button id="export" type="button">Export</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="cases">
+          <thead>
+            <tr>
+              <th>ID</th><th>Title</th><th>Req.</th><th>Priority</th><th>Type</th>
+              <th>Technique</th><th>Preconditions<br><small>one per line</small></th>
+              <th>Steps<br><small>one per line</small></th><th>Expected result</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <h2>Traceability</h2>
+      <table id="coverage">
+        <thead><tr><th>Criterion</th><th>Acceptance criterion</th><th>Test cases</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

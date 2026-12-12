@@ -143,7 +143,8 @@ def test_precision_rules():
 
 
 def test_other_rules():
-    assert rules.allowed_values("Product category must be one of Electronics, Clothing or Groceries.") == [
+    text = "Product category must be one of Electronics, Clothing or Groceries."
+    assert rules.allowed_values(text) == [
         "Electronics",
         "Clothing",
         "Groceries",

@@ -23,8 +23,9 @@ button:disabled { opacity: .6; cursor: wait; }
 table { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .9rem; }
 th, td { border: 1px solid var(--border); padding: .25rem; vertical-align: top; text-align: left; }
 th { background: var(--accent); color: #fff; }
-td textarea, td input, td select { width: 100%; min-width: 7rem; }
-td textarea { min-height: 4.5rem; }
+td textarea, td input, td select { width: 100%; min-width: 5.5rem; }
+td textarea { min-height: 4.5rem; min-width: 12rem; }
+td select { min-width: 8rem; }
 td.id { white-space: nowrap; font-weight: 600; }
 tr.missing td { background: var(--missing); }
 #history { list-style: none; padding: 0; margin: 0; }

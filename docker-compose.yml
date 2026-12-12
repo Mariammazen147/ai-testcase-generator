@@ -1,0 +1,31 @@
+# Default:      docker compose up --build              -> app only (rule-based fallback)
+# With Ollama:  docker compose --profile ollama up --build
+#               docker compose exec ollama ollama pull llama3.1:8b
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      TCGEN_PROVIDER: ${TCGEN_PROVIDER:-auto}
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1:8b}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+    volumes:
+      - tcgen-data:/data
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  tcgen-data:
+  ollama-models:

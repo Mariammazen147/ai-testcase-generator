@@ -22,6 +22,7 @@ def test_save_list_get_delete(settings, story_text, tmp_path):
     assert repo.get(first) is None
     assert repo.delete(first) is False
     assert (tmp_path / "nested" / "suites.db").exists()
+    repo.close()
 
 
 def test_list_respects_limit(settings, story_text):
@@ -30,3 +31,4 @@ def test_list_respects_limit(settings, story_text):
     for _ in range(3):
         repo.save(suite)
     assert len(repo.history(limit=2)) == 2
+    repo.close()

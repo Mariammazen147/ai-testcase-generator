@@ -3,6 +3,7 @@
 Run with:  uvicorn tcgen.api:create_app --factory   (or: tcgen serve)
 """
 
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
@@ -41,7 +42,14 @@ def _download(suite: TestSuite, fmt: ExportFormat) -> Response:
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
     repository = SuiteRepository(settings.database_url)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        yield
+        repository.close()
+
     app = FastAPI(
+        lifespan=lifespan,
         title="AI Test Case Generator",
         version=__version__,
         description="Turn user stories into structured, reviewable test cases.",

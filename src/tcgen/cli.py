@@ -68,7 +68,9 @@ def generate(
     for note in suite.notes:
         typer.secho(f"Note: {note}", fg=typer.colors.YELLOW)
     if save:
-        suite_id = SuiteRepository(settings.database_url).save(suite)
+        repository = SuiteRepository(settings.database_url)
+        suite_id = repository.save(suite)
+        repository.close()
         typer.echo(f"Saved as suite #{suite_id}")
 
 
@@ -77,7 +79,9 @@ def history(
     limit: Annotated[int, typer.Option(help="How many suites to list.")] = 20,
 ) -> None:
     """List saved suites, newest first."""
-    items = SuiteRepository(Settings.from_env().database_url).history(limit=limit)
+    repository = SuiteRepository(Settings.from_env().database_url)
+    items = repository.history(limit=limit)
+    repository.close()
     if not items:
         typer.echo("No saved suites yet.")
     for item in items:

@@ -10,8 +10,9 @@ from tcgen.api import create_app
 
 
 @pytest.fixture
-def client(settings) -> TestClient:
-    return TestClient(create_app(settings))
+def client(settings):
+    with TestClient(create_app(settings)) as test_client:  # runs startup/shutdown
+        yield test_client
 
 
 @pytest.fixture

@@ -49,6 +49,9 @@ class SuiteRepository:
         Base.metadata.create_all(self.engine)
         self.session = sessionmaker(self.engine, expire_on_commit=False)
 
+    def close(self) -> None:
+        self.engine.dispose()
+
     def save(self, suite: TestSuite) -> int:
         record = SuiteRecord(
             title=suite.title,

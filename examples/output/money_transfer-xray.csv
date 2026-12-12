@@ -1,0 +1,56 @@
+﻿Issue ID,Summary,Description,Priority,Labels,Labels,Test Type,Action,Data,Expected Result,Requirement
+TC-001,"When they transfer a valid amount from one to the other, both balances are updated and a...","Preconditions:
+The customer has two active accounts.",High,functional,equivalence_partitioning,Manual,They transfer a valid amount from one to the other.,,Both balances are updated and a confirmation reference is shown.,AC-1
+TC-002,Transfer amount: empty value is rejected,"Preconditions:
+All other fields contain valid values",High,negative,equivalence_partitioning,Manual,Leave 'Transfer amount' empty,,,AC-2
+TC-002,,,,,,,Submit the form,,Submission is blocked and a validation message says that Transfer amount is required.,
+TC-003,Transfer amount: just below the minimum (9.99 EGP) is rejected,"Preconditions:
+All other fields contain valid values",High,boundary,boundary_value_analysis,Manual,Enter 9.99 EGP in 'Transfer amount',,,AC-2
+TC-003,,,,,,,Submit,,"The value is rejected with a validation message (allowed: 10.00 to 50,000.00 EGP).",
+TC-004,Transfer amount: minimum (10.00 EGP) is accepted,"Preconditions:
+All other fields contain valid values",Medium,boundary,boundary_value_analysis,Manual,Enter 10.00 EGP in 'Transfer amount',,,AC-2
+TC-004,,,,,,,Submit,,The value is accepted and the action completes.,
+TC-005,"Transfer amount: maximum (50,000.00 EGP) is accepted","Preconditions:
+All other fields contain valid values",Medium,boundary,boundary_value_analysis,Manual,"Enter 50,000.00 EGP in 'Transfer amount'",,,AC-2
+TC-005,,,,,,,Submit,,The value is accepted and the action completes.,
+TC-006,"Transfer amount: just above the maximum (50,000.01 EGP) is rejected","Preconditions:
+All other fields contain valid values",High,boundary,boundary_value_analysis,Manual,"Enter 50,000.01 EGP in 'Transfer amount'",,,AC-2
+TC-006,,,,,,,Submit,,"The value is rejected with a validation message (allowed: 10.00 to 50,000.00 EGP).",
+TC-007,"Transfer amount: typical valid value (25,005.00 EGP) is accepted","Preconditions:
+All other fields contain valid values",Medium,functional,equivalence_partitioning,Manual,"Enter 25,005.00 EGP in 'Transfer amount'",,,AC-2
+TC-007,,,,,,,Submit,,The value is accepted and the action completes.,
+TC-008,Transfer amount: non-numeric input is rejected,"Preconditions:
+All other fields contain valid values",Medium,negative,error_guessing,Manual,Enter 'abc' in 'Transfer amount',,,AC-2
+TC-008,,,,,,,Submit,,The value is rejected with a message that a number is required; nothing is saved.,
+TC-009,"Total of transfers in one day: maximum (100,000.00 EGP) is accepted","Preconditions:
+All other fields contain valid values",Medium,boundary,boundary_value_analysis,Manual,"Arrange that the total of transfers in one day reaches 100,000.00 EGP with this action",,,AC-3
+TC-009,,,,,,,Submit,,The value is accepted and the action completes.,
+TC-010,"Total of transfers in one day: just above the maximum (100,000.01 EGP) is rejected","Preconditions:
+All other fields contain valid values",High,boundary,boundary_value_analysis,Manual,"Arrange that the total of transfers in one day reaches 100,000.01 EGP with this action",,,AC-3
+TC-010,,,,,,,Submit,,"The value is rejected with a validation message (allowed: at most 100,000.00 EGP).",
+TC-011,"Total of transfers in one day: typical valid value (50,000.00 EGP) is accepted","Preconditions:
+All other fields contain valid values",Medium,functional,equivalence_partitioning,Manual,"Arrange that the total of transfers in one day reaches 50,000.00 EGP with this action",,,AC-3
+TC-011,,,,,,,Submit,,The value is accepted and the action completes.,
+TC-012,Decision table rule 1: all conditions true -> the transfer is completed,"Preconditions:
+The source balance is sufficient.
+The daily limit is not exceeded.",High,functional,decision_table,Manual,The customer confirms the transfer.,,The transfer is completed.,AC-4
+TC-013,Decision table rule 2: the source balance is not sufficient,"Preconditions:
+The source balance is not sufficient.
+The daily limit is not exceeded.",High,negative,decision_table,Manual,The customer confirms the transfer.,,The action is not completed ('the transfer is completed' does not happen) and the user is told why.,AC-4
+TC-014,Decision table rule 3: the daily limit is exceeded,"Preconditions:
+The source balance is sufficient.
+The daily limit is exceeded.",High,negative,decision_table,Manual,The customer confirms the transfer.,,The action is not completed ('the transfer is completed' does not happen) and the user is told why.,AC-4
+TC-015,"When the customer confirms the transfer, the transfer is rejected with the message ""Insufficient...","Preconditions:
+The source balance is lower than the amount.",High,negative,equivalence_partitioning,Manual,The customer confirms the transfer.,,"The transfer is rejected with the message ""Insufficient balance"".",AC-5
+TC-016,Amount: value with 2 decimal places (12.55) is accepted,"Preconditions:
+All other fields contain valid values",Medium,boundary,boundary_value_analysis,Manual,Enter 12.55 in 'Amount',,,AC-6
+TC-016,,,,,,,Submit,,The value is accepted and stored without rounding.,
+TC-017,Amount: value with 3 decimal places (12.555) is rejected,"Preconditions:
+All other fields contain valid values",High,boundary,boundary_value_analysis,Manual,Enter 12.555 in 'Amount',,,AC-6
+TC-017,,,,,,,Submit,,The value is rejected (at most 2 decimal places); it is not silently rounded.,
+TC-018,Source and destination accounts: same value for both is rejected,,High,negative,equivalence_partitioning,Manual,Choose the same value for both: source and destination accounts,,,AC-7
+TC-018,,,,,,,Submit,,The request is rejected with a message that the values must be different.,
+TC-019,Double-clicking the submit button processes the request only once,,Medium,negative,error_guessing,Manual,Fill the form with valid data,,,AC-2
+TC-019,,,,,,,Double-click the submit/confirm button quickly,,Exactly one record/transaction is created; the button is disabled while the request is in progress.,
+TC-020,"Message ""Insufficient balance"" is clear and well placed",,Low,usability,error_guessing,Manual,Trigger the situation in AC-5,,,AC-5
+TC-020,,,,,,,Read the message shown,,"The text matches the specification exactly, is easy to understand, is shown next to the related action and exposes no technical details.",

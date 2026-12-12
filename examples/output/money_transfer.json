@@ -1,0 +1,465 @@
+{
+  "title": "Money transfer between own accounts with limits",
+  "story": "# Money transfer between own accounts with limits\n\nAs a bank customer, I want to transfer money between my own accounts\nso that I can manage my balances without visiting a branch.\n\n## Acceptance Criteria\n\n1. Given the customer has two active accounts, when they transfer a valid amount from one to the other, then both balances are updated and a confirmation reference is shown.\n2. The transfer amount is required and must be between 10 and 50,000 EGP per transaction.\n3. The total of transfers in one day must not exceed 100,000 EGP.\n4. Given the source balance is sufficient and the daily limit is not exceeded, when the customer confirms the transfer, then the transfer is completed.\n5. Given the source balance is lower than the amount, when the customer confirms the transfer, then the transfer is rejected with the message \"Insufficient balance\".\n6. The amount accepts at most 2 decimal places.\n7. Source and destination accounts must be different.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "Given the customer has two active accounts, when they transfer a valid amount from one to the other, then both balances are updated and a confirmation reference is shown.",
+      "given": [
+        "the customer has two active accounts"
+      ],
+      "when": [
+        "they transfer a valid amount from one to the other"
+      ],
+      "then": [
+        "both balances are updated and a confirmation reference is shown"
+      ]
+    },
+    {
+      "id": "AC-2",
+      "text": "The transfer amount is required and must be between 10 and 50,000 EGP per transaction.",
+      "given": [],
+      "when": [],
+      "then": []
+    },
+    {
+      "id": "AC-3",
+      "text": "The total of transfers in one day must not exceed 100,000 EGP.",
+      "given": [],
+      "when": [],
+      "then": []
+    },
+    {
+      "id": "AC-4",
+      "text": "Given the source balance is sufficient and the daily limit is not exceeded, when the customer confirms the transfer, then the transfer is completed.",
+      "given": [
+        "the source balance is sufficient",
+        "the daily limit is not exceeded"
+      ],
+      "when": [
+        "the customer confirms the transfer"
+      ],
+      "then": [
+        "the transfer is completed"
+      ]
+    },
+    {
+      "id": "AC-5",
+      "text": "Given the source balance is lower than the amount, when the customer confirms the transfer, then the transfer is rejected with the message \"Insufficient balance\".",
+      "given": [
+        "the source balance is lower than the amount"
+      ],
+      "when": [
+        "the customer confirms the transfer"
+      ],
+      "then": [
+        "the transfer is rejected with the message \"Insufficient balance\""
+      ]
+    },
+    {
+      "id": "AC-6",
+      "text": "The amount accepts at most 2 decimal places.",
+      "given": [],
+      "when": [],
+      "then": []
+    },
+    {
+      "id": "AC-7",
+      "text": "Source and destination accounts must be different.",
+      "given": [],
+      "when": [],
+      "then": []
+    }
+  ],
+  "cases": [
+    {
+      "title": "When they transfer a valid amount from one to the other, both balances are updated and a...",
+      "preconditions": [
+        "The customer has two active accounts."
+      ],
+      "steps": [
+        "They transfer a valid amount from one to the other."
+      ],
+      "expected_result": "Both balances are updated and a confirmation reference is shown.",
+      "priority": "High",
+      "type": "functional",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-1",
+      "id": "TC-001"
+    },
+    {
+      "title": "Transfer amount: empty value is rejected",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Leave 'Transfer amount' empty",
+        "Submit the form"
+      ],
+      "expected_result": "Submission is blocked and a validation message says that Transfer amount is required.",
+      "priority": "High",
+      "type": "negative",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-2",
+      "id": "TC-002"
+    },
+    {
+      "title": "Transfer amount: just below the minimum (9.99 EGP) is rejected",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter 9.99 EGP in 'Transfer amount'",
+        "Submit"
+      ],
+      "expected_result": "The value is rejected with a validation message (allowed: 10.00 to 50,000.00 EGP).",
+      "priority": "High",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-2",
+      "id": "TC-003"
+    },
+    {
+      "title": "Transfer amount: minimum (10.00 EGP) is accepted",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter 10.00 EGP in 'Transfer amount'",
+        "Submit"
+      ],
+      "expected_result": "The value is accepted and the action completes.",
+      "priority": "Medium",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-2",
+      "id": "TC-004"
+    },
+    {
+      "title": "Transfer amount: maximum (50,000.00 EGP) is accepted",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter 50,000.00 EGP in 'Transfer amount'",
+        "Submit"
+      ],
+      "expected_result": "The value is accepted and the action completes.",
+      "priority": "Medium",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-2",
+      "id": "TC-005"
+    },
+    {
+      "title": "Transfer amount: just above the maximum (50,000.01 EGP) is rejected",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter 50,000.01 EGP in 'Transfer amount'",
+        "Submit"
+      ],
+      "expected_result": "The value is rejected with a validation message (allowed: 10.00 to 50,000.00 EGP).",
+      "priority": "High",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-2",
+      "id": "TC-006"
+    },
+    {
+      "title": "Transfer amount: typical valid value (25,005.00 EGP) is accepted",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter 25,005.00 EGP in 'Transfer amount'",
+        "Submit"
+      ],
+      "expected_result": "The value is accepted and the action completes.",
+      "priority": "Medium",
+      "type": "functional",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-2",
+      "id": "TC-007"
+    },
+    {
+      "title": "Transfer amount: non-numeric input is rejected",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter 'abc' in 'Transfer amount'",
+        "Submit"
+      ],
+      "expected_result": "The value is rejected with a message that a number is required; nothing is saved.",
+      "priority": "Medium",
+      "type": "negative",
+      "technique": "error_guessing",
+      "requirement_ref": "AC-2",
+      "id": "TC-008"
+    },
+    {
+      "title": "Total of transfers in one day: maximum (100,000.00 EGP) is accepted",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Arrange that the total of transfers in one day reaches 100,000.00 EGP with this action",
+        "Submit"
+      ],
+      "expected_result": "The value is accepted and the action completes.",
+      "priority": "Medium",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-3",
+      "id": "TC-009"
+    },
+    {
+      "title": "Total of transfers in one day: just above the maximum (100,000.01 EGP) is rejected",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Arrange that the total of transfers in one day reaches 100,000.01 EGP with this action",
+        "Submit"
+      ],
+      "expected_result": "The value is rejected with a validation message (allowed: at most 100,000.00 EGP).",
+      "priority": "High",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-3",
+      "id": "TC-010"
+    },
+    {
+      "title": "Total of transfers in one day: typical valid value (50,000.00 EGP) is accepted",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Arrange that the total of transfers in one day reaches 50,000.00 EGP with this action",
+        "Submit"
+      ],
+      "expected_result": "The value is accepted and the action completes.",
+      "priority": "Medium",
+      "type": "functional",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-3",
+      "id": "TC-011"
+    },
+    {
+      "title": "Decision table rule 1: all conditions true -> the transfer is completed",
+      "preconditions": [
+        "The source balance is sufficient.",
+        "The daily limit is not exceeded."
+      ],
+      "steps": [
+        "The customer confirms the transfer."
+      ],
+      "expected_result": "The transfer is completed.",
+      "priority": "High",
+      "type": "functional",
+      "technique": "decision_table",
+      "requirement_ref": "AC-4",
+      "id": "TC-012"
+    },
+    {
+      "title": "Decision table rule 2: the source balance is not sufficient",
+      "preconditions": [
+        "The source balance is not sufficient.",
+        "The daily limit is not exceeded."
+      ],
+      "steps": [
+        "The customer confirms the transfer."
+      ],
+      "expected_result": "The action is not completed ('the transfer is completed' does not happen) and the user is told why.",
+      "priority": "High",
+      "type": "negative",
+      "technique": "decision_table",
+      "requirement_ref": "AC-4",
+      "id": "TC-013"
+    },
+    {
+      "title": "Decision table rule 3: the daily limit is exceeded",
+      "preconditions": [
+        "The source balance is sufficient.",
+        "The daily limit is exceeded."
+      ],
+      "steps": [
+        "The customer confirms the transfer."
+      ],
+      "expected_result": "The action is not completed ('the transfer is completed' does not happen) and the user is told why.",
+      "priority": "High",
+      "type": "negative",
+      "technique": "decision_table",
+      "requirement_ref": "AC-4",
+      "id": "TC-014"
+    },
+    {
+      "title": "When the customer confirms the transfer, the transfer is rejected with the message \"Insufficient...",
+      "preconditions": [
+        "The source balance is lower than the amount."
+      ],
+      "steps": [
+        "The customer confirms the transfer."
+      ],
+      "expected_result": "The transfer is rejected with the message \"Insufficient balance\".",
+      "priority": "High",
+      "type": "negative",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-5",
+      "id": "TC-015"
+    },
+    {
+      "title": "Amount: value with 2 decimal places (12.55) is accepted",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter 12.55 in 'Amount'",
+        "Submit"
+      ],
+      "expected_result": "The value is accepted and stored without rounding.",
+      "priority": "Medium",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-6",
+      "id": "TC-016"
+    },
+    {
+      "title": "Amount: value with 3 decimal places (12.555) is rejected",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter 12.555 in 'Amount'",
+        "Submit"
+      ],
+      "expected_result": "The value is rejected (at most 2 decimal places); it is not silently rounded.",
+      "priority": "High",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-6",
+      "id": "TC-017"
+    },
+    {
+      "title": "Source and destination accounts: same value for both is rejected",
+      "preconditions": [],
+      "steps": [
+        "Choose the same value for both: source and destination accounts",
+        "Submit"
+      ],
+      "expected_result": "The request is rejected with a message that the values must be different.",
+      "priority": "High",
+      "type": "negative",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-7",
+      "id": "TC-018"
+    },
+    {
+      "title": "Double-clicking the submit button processes the request only once",
+      "preconditions": [],
+      "steps": [
+        "Fill the form with valid data",
+        "Double-click the submit/confirm button quickly"
+      ],
+      "expected_result": "Exactly one record/transaction is created; the button is disabled while the request is in progress.",
+      "priority": "Medium",
+      "type": "negative",
+      "technique": "error_guessing",
+      "requirement_ref": "AC-2",
+      "id": "TC-019"
+    },
+    {
+      "title": "Message \"Insufficient balance\" is clear and well placed",
+      "preconditions": [],
+      "steps": [
+        "Trigger the situation in AC-5",
+        "Read the message shown"
+      ],
+      "expected_result": "The text matches the specification exactly, is easy to understand, is shown next to the related action and exposes no technical details.",
+      "priority": "Low",
+      "type": "usability",
+      "technique": "error_guessing",
+      "requirement_ref": "AC-5",
+      "id": "TC-020"
+    }
+  ],
+  "provider": "rule-based",
+  "notes": [],
+  "duplicates_removed": 0,
+  "created_at": "2026-12-12T04:42:15.379234Z",
+  "coverage": [
+    {
+      "criterion_id": "AC-1",
+      "criterion": "Given the customer has two active accounts, when they transfer a valid amount from one to the other, then both balances are updated and a confirmation reference is shown.",
+      "case_ids": [
+        "TC-001"
+      ],
+      "covered": true
+    },
+    {
+      "criterion_id": "AC-2",
+      "criterion": "The transfer amount is required and must be between 10 and 50,000 EGP per transaction.",
+      "case_ids": [
+        "TC-002",
+        "TC-003",
+        "TC-004",
+        "TC-005",
+        "TC-006",
+        "TC-007",
+        "TC-008",
+        "TC-019"
+      ],
+      "covered": true
+    },
+    {
+      "criterion_id": "AC-3",
+      "criterion": "The total of transfers in one day must not exceed 100,000 EGP.",
+      "case_ids": [
+        "TC-009",
+        "TC-010",
+        "TC-011"
+      ],
+      "covered": true
+    },
+    {
+      "criterion_id": "AC-4",
+      "criterion": "Given the source balance is sufficient and the daily limit is not exceeded, when the customer confirms the transfer, then the transfer is completed.",
+      "case_ids": [
+        "TC-012",
+        "TC-013",
+        "TC-014"
+      ],
+      "covered": true
+    },
+    {
+      "criterion_id": "AC-5",
+      "criterion": "Given the source balance is lower than the amount, when the customer confirms the transfer, then the transfer is rejected with the message \"Insufficient balance\".",
+      "case_ids": [
+        "TC-015",
+        "TC-020"
+      ],
+      "covered": true
+    },
+    {
+      "criterion_id": "AC-6",
+      "criterion": "The amount accepts at most 2 decimal places.",
+      "case_ids": [
+        "TC-016",
+        "TC-017"
+      ],
+      "covered": true
+    },
+    {
+      "criterion_id": "AC-7",
+      "criterion": "Source and destination accounts must be different.",
+      "case_ids": [
+        "TC-018"
+      ],
+      "covered": true
+    }
+  ],
+  "coverage_percent": 100.0,
+  "unlinked_case_ids": []
+}

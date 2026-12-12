@@ -1,0 +1,50 @@
+﻿ID,Title,Requirement,Priority,Type,Technique,Preconditions,Steps,Expected Result
+TC-001,"When they submit a valid email and password, they are redirected to their dashboard",AC-1,High,functional,Equivalence partitioning,A registered user with an active account.,1. They submit a valid email and password.,They are redirected to their dashboard.
+TC-002,Email: empty value is rejected,AC-2,High,negative,Equivalence partitioning,All other fields contain valid values,"1. Leave 'Email' empty
+2. Submit the form",Submission is blocked and a validation message says that Email is required.
+TC-003,Email: invalid email format (missing '@') is rejected,AC-2,High,negative,Equivalence partitioning,All other fields contain valid values,"1. Enter 'user.example.com' in 'Email'
+2. Submit the form",The value is rejected with a message asking for a valid email.
+TC-004,Email: invalid email format (missing domain) is rejected,AC-2,High,negative,Equivalence partitioning,All other fields contain valid values,"1. Enter 'user@' in 'Email'
+2. Submit the form",The value is rejected with a message asking for a valid email.
+TC-005,Email: spaces-only input is treated as empty,AC-2,Medium,negative,Error guessing,All other fields contain valid values,"1. Enter only spaces in 'Email'
+2. Submit the form",The value is rejected exactly like an empty Email.
+TC-006,Password: empty value is rejected,AC-3,High,negative,Equivalence partitioning,All other fields contain valid values,"1. Leave 'Password' empty
+2. Submit the form",Submission is blocked and a validation message says that Password is required.
+TC-007,Password: just below the minimum (7 characters) is rejected,AC-3,High,boundary,Boundary value analysis,All other fields contain valid values,"1. Enter a value of 7 characters in 'Password'
+2. Submit",The value is rejected with a validation message (allowed: 8 to 64 characters).
+TC-008,Password: minimum (8 characters) is accepted,AC-3,Medium,boundary,Boundary value analysis,All other fields contain valid values,"1. Enter a value of 8 characters in 'Password'
+2. Submit",The value is accepted and the action completes.
+TC-009,Password: maximum (64 characters) is accepted,AC-3,Medium,boundary,Boundary value analysis,All other fields contain valid values,"1. Enter a value of 64 characters in 'Password'
+2. Submit",The value is accepted and the action completes.
+TC-010,Password: just above the maximum (65 characters) is rejected,AC-3,High,boundary,Boundary value analysis,All other fields contain valid values,"1. Enter a value of 65 characters in 'Password'
+2. Submit",The value is rejected with a validation message (allowed: 8 to 64 characters).
+TC-011,Password: typical valid value (36 characters) is accepted,AC-3,Medium,functional,Equivalence partitioning,All other fields contain valid values,"1. Enter a value of 36 characters in 'Password'
+2. Submit",The value is accepted and the action completes.
+TC-012,Password: spaces-only input is treated as empty,AC-3,Medium,negative,Error guessing,All other fields contain valid values,"1. Enter only spaces in 'Password'
+2. Submit the form",The value is rejected exactly like an empty Password.
+TC-013,"When they submit the login form, the message ""Invalid email or password"" is shown without revealing...",AC-4,High,negative,Equivalence partitioning,A user enters a wrong password.,1. They submit the login form.,"The message ""Invalid email or password"" is shown without revealing which field was wrong."
+TC-014,4 failed login attempts do not trigger the transition,AC-5,High,functional,State transition,,"1. Perform 4 consecutive failed login attempts
+2. Check the resulting state",No transition yet: the account is not locked.
+TC-015,5th failed login attempt triggers the transition,AC-5,High,functional,State transition,,"1. Perform 5 consecutive failed login attempts
+2. Check the resulting state",The account is locked for 15 minutes.
+TC-016,Just before the 15 minutes limit (14 minutes 59 seconds),AC-5,High,boundary,Boundary value analysis,,"1. Reach the situation in AC-5: After 5 consecutive failed login attempts, the account is locked for 15 minutes.
+2. Wait 14 minutes 59 seconds
+3. Try the action again",Still in effect: the account is locked.
+TC-017,Exactly at the 15 minutes limit,AC-5,High,boundary,Boundary value analysis,,"1. Reach the situation in AC-5: After 5 consecutive failed login attempts, the account is locked for 15 minutes.
+2. Wait 15 minutes
+3. Try the action again",The account is not locked any more; normal behaviour resumes.
+TC-018,"When the user submits the correct password, login is rejected and the message ""Account locked. Try...",AC-6,High,negative,State transition,The account is locked.,1. The user submits the correct password.,"Login is rejected and the message ""Account locked. Try again later"" is shown."
+TC-019,Verify: A successful login resets the failed-attempt counter to zero,AC-7,Medium,functional,Equivalence partitioning,Test data prepared for AC-7,"1. Set up the situation described in AC-7
+2. Exercise the behaviour: A successful login resets the failed-attempt counter to zero.
+3. Observe the system response",A successful login resets the failed-attempt counter to zero.
+TC-020,Password is masked and never exposed,AC-3,High,security,Error guessing,,"1. Type a password in the password field
+2. Inspect the field, the page URL and the network request","Characters are masked, and the password never appears in the URL, page source or logs."
+TC-021,SQL injection text in an input field is handled safely,AC-2,High,security,Error guessing,,"1. Enter ' OR '1'='1' -- in the email/username field
+2. Enter any password
+3. Submit",Login is refused with the normal error message; no database error or stack trace is shown.
+TC-022,Double-clicking the submit button processes the request only once,AC-1,Medium,negative,Error guessing,,"1. Fill the form with valid data
+2. Double-click the submit/confirm button quickly",Exactly one record/transaction is created; the button is disabled while the request is in progress.
+TC-023,"Message ""Invalid email or password"" is clear and well placed",AC-4,Low,usability,Error guessing,,"1. Trigger the situation in AC-4
+2. Read the message shown","The text matches the specification exactly, is easy to understand, is shown next to the related action and exposes no technical details."
+TC-024,"Message ""Account locked. Try again later"" is clear and well placed",AC-6,Low,usability,Error guessing,,"1. Trigger the situation in AC-6
+2. Read the message shown","The text matches the specification exactly, is easy to understand, is shown next to the related action and exposes no technical details."

@@ -1,0 +1,523 @@
+{
+  "title": "Login with account lockout",
+  "story": "# Login with account lockout\n\nAs a registered customer, I want to log in with my email and password\nso that I can access my account securely.\n\n## Acceptance Criteria\n\n1. Given a registered user with an active account, when they submit a valid email and password, then they are redirected to their dashboard.\n2. Email is required and must be a valid email address.\n3. Password is required and must be 8-64 characters long.\n4. Given a user enters a wrong password, when they submit the login form, then the message \"Invalid email or password\" is shown without revealing which field was wrong.\n5. After 5 consecutive failed login attempts, the account is locked for 15 minutes.\n6. Given the account is locked, when the user submits the correct password, then login is rejected and the message \"Account locked. Try again later\" is shown.\n7. A successful login resets the failed-attempt counter to zero.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "Given a registered user with an active account, when they submit a valid email and password, then they are redirected to their dashboard.",
+      "given": [
+        "a registered user with an active account"
+      ],
+      "when": [
+        "they submit a valid email and password"
+      ],
+      "then": [
+        "they are redirected to their dashboard"
+      ]
+    },
+    {
+      "id": "AC-2",
+      "text": "Email is required and must be a valid email address.",
+      "given": [],
+      "when": [],
+      "then": []
+    },
+    {
+      "id": "AC-3",
+      "text": "Password is required and must be 8-64 characters long.",
+      "given": [],
+      "when": [],
+      "then": []
+    },
+    {
+      "id": "AC-4",
+      "text": "Given a user enters a wrong password, when they submit the login form, then the message \"Invalid email or password\" is shown without revealing which field was wrong.",
+      "given": [
+        "a user enters a wrong password"
+      ],
+      "when": [
+        "they submit the login form"
+      ],
+      "then": [
+        "the message \"Invalid email or password\" is shown without revealing which field was wrong"
+      ]
+    },
+    {
+      "id": "AC-5",
+      "text": "After 5 consecutive failed login attempts, the account is locked for 15 minutes.",
+      "given": [],
+      "when": [],
+      "then": []
+    },
+    {
+      "id": "AC-6",
+      "text": "Given the account is locked, when the user submits the correct password, then login is rejected and the message \"Account locked. Try again later\" is shown.",
+      "given": [
+        "the account is locked"
+      ],
+      "when": [
+        "the user submits the correct password"
+      ],
+      "then": [
+        "login is rejected and the message \"Account locked. Try again later\" is shown"
+      ]
+    },
+    {
+      "id": "AC-7",
+      "text": "A successful login resets the failed-attempt counter to zero.",
+      "given": [],
+      "when": [],
+      "then": []
+    }
+  ],
+  "cases": [
+    {
+      "title": "When they submit a valid email and password, they are redirected to their dashboard",
+      "preconditions": [
+        "A registered user with an active account."
+      ],
+      "steps": [
+        "They submit a valid email and password."
+      ],
+      "expected_result": "They are redirected to their dashboard.",
+      "priority": "High",
+      "type": "functional",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-1",
+      "id": "TC-001"
+    },
+    {
+      "title": "Email: empty value is rejected",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Leave 'Email' empty",
+        "Submit the form"
+      ],
+      "expected_result": "Submission is blocked and a validation message says that Email is required.",
+      "priority": "High",
+      "type": "negative",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-2",
+      "id": "TC-002"
+    },
+    {
+      "title": "Email: invalid email format (missing '@') is rejected",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter 'user.example.com' in 'Email'",
+        "Submit the form"
+      ],
+      "expected_result": "The value is rejected with a message asking for a valid email.",
+      "priority": "High",
+      "type": "negative",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-2",
+      "id": "TC-003"
+    },
+    {
+      "title": "Email: invalid email format (missing domain) is rejected",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter 'user@' in 'Email'",
+        "Submit the form"
+      ],
+      "expected_result": "The value is rejected with a message asking for a valid email.",
+      "priority": "High",
+      "type": "negative",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-2",
+      "id": "TC-004"
+    },
+    {
+      "title": "Email: spaces-only input is treated as empty",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter only spaces in 'Email'",
+        "Submit the form"
+      ],
+      "expected_result": "The value is rejected exactly like an empty Email.",
+      "priority": "Medium",
+      "type": "negative",
+      "technique": "error_guessing",
+      "requirement_ref": "AC-2",
+      "id": "TC-005"
+    },
+    {
+      "title": "Password: empty value is rejected",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Leave 'Password' empty",
+        "Submit the form"
+      ],
+      "expected_result": "Submission is blocked and a validation message says that Password is required.",
+      "priority": "High",
+      "type": "negative",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-3",
+      "id": "TC-006"
+    },
+    {
+      "title": "Password: just below the minimum (7 characters) is rejected",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter a value of 7 characters in 'Password'",
+        "Submit"
+      ],
+      "expected_result": "The value is rejected with a validation message (allowed: 8 to 64 characters).",
+      "priority": "High",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-3",
+      "id": "TC-007"
+    },
+    {
+      "title": "Password: minimum (8 characters) is accepted",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter a value of 8 characters in 'Password'",
+        "Submit"
+      ],
+      "expected_result": "The value is accepted and the action completes.",
+      "priority": "Medium",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-3",
+      "id": "TC-008"
+    },
+    {
+      "title": "Password: maximum (64 characters) is accepted",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter a value of 64 characters in 'Password'",
+        "Submit"
+      ],
+      "expected_result": "The value is accepted and the action completes.",
+      "priority": "Medium",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-3",
+      "id": "TC-009"
+    },
+    {
+      "title": "Password: just above the maximum (65 characters) is rejected",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter a value of 65 characters in 'Password'",
+        "Submit"
+      ],
+      "expected_result": "The value is rejected with a validation message (allowed: 8 to 64 characters).",
+      "priority": "High",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-3",
+      "id": "TC-010"
+    },
+    {
+      "title": "Password: typical valid value (36 characters) is accepted",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter a value of 36 characters in 'Password'",
+        "Submit"
+      ],
+      "expected_result": "The value is accepted and the action completes.",
+      "priority": "Medium",
+      "type": "functional",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-3",
+      "id": "TC-011"
+    },
+    {
+      "title": "Password: spaces-only input is treated as empty",
+      "preconditions": [
+        "All other fields contain valid values"
+      ],
+      "steps": [
+        "Enter only spaces in 'Password'",
+        "Submit the form"
+      ],
+      "expected_result": "The value is rejected exactly like an empty Password.",
+      "priority": "Medium",
+      "type": "negative",
+      "technique": "error_guessing",
+      "requirement_ref": "AC-3",
+      "id": "TC-012"
+    },
+    {
+      "title": "When they submit the login form, the message \"Invalid email or password\" is shown without revealing...",
+      "preconditions": [
+        "A user enters a wrong password."
+      ],
+      "steps": [
+        "They submit the login form."
+      ],
+      "expected_result": "The message \"Invalid email or password\" is shown without revealing which field was wrong.",
+      "priority": "High",
+      "type": "negative",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-4",
+      "id": "TC-013"
+    },
+    {
+      "title": "4 failed login attempts do not trigger the transition",
+      "preconditions": [],
+      "steps": [
+        "Perform 4 consecutive failed login attempts",
+        "Check the resulting state"
+      ],
+      "expected_result": "No transition yet: the account is not locked.",
+      "priority": "High",
+      "type": "functional",
+      "technique": "state_transition",
+      "requirement_ref": "AC-5",
+      "id": "TC-014"
+    },
+    {
+      "title": "5th failed login attempt triggers the transition",
+      "preconditions": [],
+      "steps": [
+        "Perform 5 consecutive failed login attempts",
+        "Check the resulting state"
+      ],
+      "expected_result": "The account is locked for 15 minutes.",
+      "priority": "High",
+      "type": "functional",
+      "technique": "state_transition",
+      "requirement_ref": "AC-5",
+      "id": "TC-015"
+    },
+    {
+      "title": "Just before the 15 minutes limit (14 minutes 59 seconds)",
+      "preconditions": [],
+      "steps": [
+        "Reach the situation in AC-5: After 5 consecutive failed login attempts, the account is locked for 15 minutes.",
+        "Wait 14 minutes 59 seconds",
+        "Try the action again"
+      ],
+      "expected_result": "Still in effect: the account is locked.",
+      "priority": "High",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-5",
+      "id": "TC-016"
+    },
+    {
+      "title": "Exactly at the 15 minutes limit",
+      "preconditions": [],
+      "steps": [
+        "Reach the situation in AC-5: After 5 consecutive failed login attempts, the account is locked for 15 minutes.",
+        "Wait 15 minutes",
+        "Try the action again"
+      ],
+      "expected_result": "The account is not locked any more; normal behaviour resumes.",
+      "priority": "High",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "requirement_ref": "AC-5",
+      "id": "TC-017"
+    },
+    {
+      "title": "When the user submits the correct password, login is rejected and the message \"Account locked. Try...",
+      "preconditions": [
+        "The account is locked."
+      ],
+      "steps": [
+        "The user submits the correct password."
+      ],
+      "expected_result": "Login is rejected and the message \"Account locked. Try again later\" is shown.",
+      "priority": "High",
+      "type": "negative",
+      "technique": "state_transition",
+      "requirement_ref": "AC-6",
+      "id": "TC-018"
+    },
+    {
+      "title": "Verify: A successful login resets the failed-attempt counter to zero",
+      "preconditions": [
+        "Test data prepared for AC-7"
+      ],
+      "steps": [
+        "Set up the situation described in AC-7",
+        "Exercise the behaviour: A successful login resets the failed-attempt counter to zero.",
+        "Observe the system response"
+      ],
+      "expected_result": "A successful login resets the failed-attempt counter to zero.",
+      "priority": "Medium",
+      "type": "functional",
+      "technique": "equivalence_partitioning",
+      "requirement_ref": "AC-7",
+      "id": "TC-019"
+    },
+    {
+      "title": "Password is masked and never exposed",
+      "preconditions": [],
+      "steps": [
+        "Type a password in the password field",
+        "Inspect the field, the page URL and the network request"
+      ],
+      "expected_result": "Characters are masked, and the password never appears in the URL, page source or logs.",
+      "priority": "High",
+      "type": "security",
+      "technique": "error_guessing",
+      "requirement_ref": "AC-3",
+      "id": "TC-020"
+    },
+    {
+      "title": "SQL injection text in an input field is handled safely",
+      "preconditions": [],
+      "steps": [
+        "Enter ' OR '1'='1' -- in the email/username field",
+        "Enter any password",
+        "Submit"
+      ],
+      "expected_result": "Login is refused with the normal error message; no database error or stack trace is shown.",
+      "priority": "High",
+      "type": "security",
+      "technique": "error_guessing",
+      "requirement_ref": "AC-2",
+      "id": "TC-021"
+    },
+    {
+      "title": "Double-clicking the submit button processes the request only once",
+      "preconditions": [],
+      "steps": [
+        "Fill the form with valid data",
+        "Double-click the submit/confirm button quickly"
+      ],
+      "expected_result": "Exactly one record/transaction is created; the button is disabled while the request is in progress.",
+      "priority": "Medium",
+      "type": "negative",
+      "technique": "error_guessing",
+      "requirement_ref": "AC-1",
+      "id": "TC-022"
+    },
+    {
+      "title": "Message \"Invalid email or password\" is clear and well placed",
+      "preconditions": [],
+      "steps": [
+        "Trigger the situation in AC-4",
+        "Read the message shown"
+      ],
+      "expected_result": "The text matches the specification exactly, is easy to understand, is shown next to the related action and exposes no technical details.",
+      "priority": "Low",
+      "type": "usability",
+      "technique": "error_guessing",
+      "requirement_ref": "AC-4",
+      "id": "TC-023"
+    },
+    {
+      "title": "Message \"Account locked. Try again later\" is clear and well placed",
+      "preconditions": [],
+      "steps": [
+        "Trigger the situation in AC-6",
+        "Read the message shown"
+      ],
+      "expected_result": "The text matches the specification exactly, is easy to understand, is shown next to the related action and exposes no technical details.",
+      "priority": "Low",
+      "type": "usability",
+      "technique": "error_guessing",
+      "requirement_ref": "AC-6",
+      "id": "TC-024"
+    }
+  ],
+  "provider": "rule-based",
+  "notes": [],
+  "duplicates_removed": 0,
+  "created_at": "2026-12-12T04:42:14.961776Z",
+  "coverage": [
+    {
+      "criterion_id": "AC-1",
+      "criterion": "Given a registered user with an active account, when they submit a valid email and password, then they are redirected to their dashboard.",
+      "case_ids": [
+        "TC-001",
+        "TC-022"
+      ],
+      "covered": true
+    },
+    {
+      "criterion_id": "AC-2",
+      "criterion": "Email is required and must be a valid email address.",
+      "case_ids": [
+        "TC-002",
+        "TC-003",
+        "TC-004",
+        "TC-005",
+        "TC-021"
+      ],
+      "covered": true
+    },
+    {
+      "criterion_id": "AC-3",
+      "criterion": "Password is required and must be 8-64 characters long.",
+      "case_ids": [
+        "TC-006",
+        "TC-007",
+        "TC-008",
+        "TC-009",
+        "TC-010",
+        "TC-011",
+        "TC-012",
+        "TC-020"
+      ],
+      "covered": true
+    },
+    {
+      "criterion_id": "AC-4",
+      "criterion": "Given a user enters a wrong password, when they submit the login form, then the message \"Invalid email or password\" is shown without revealing which field was wrong.",
+      "case_ids": [
+        "TC-013",
+        "TC-023"
+      ],
+      "covered": true
+    },
+    {
+      "criterion_id": "AC-5",
+      "criterion": "After 5 consecutive failed login attempts, the account is locked for 15 minutes.",
+      "case_ids": [
+        "TC-014",
+        "TC-015",
+        "TC-016",
+        "TC-017"
+      ],
+      "covered": true
+    },
+    {
+      "criterion_id": "AC-6",
+      "criterion": "Given the account is locked, when the user submits the correct password, then login is rejected and the message \"Account locked. Try again later\" is shown.",
+      "case_ids": [
+        "TC-018",
+        "TC-024"
+      ],
+      "covered": true
+    },
+    {
+      "criterion_id": "AC-7",
+      "criterion": "A successful login resets the failed-attempt counter to zero.",
+      "case_ids": [
+        "TC-019"
+      ],
+      "covered": true
+    }
+  ],
+  "coverage_percent": 100.0,
+  "unlinked_case_ids": []
+}

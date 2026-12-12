@@ -40,7 +40,7 @@ def test_bva_uses_two_value_boundaries_with_currency_precision():
 
 def test_bva_step_follows_precision_rule_from_another_criterion():
     cases = generate(
-        "Feed\n- Quantity (kg) must be between 1 and 5,000.\n"
+        "Stock\n- Quantity (kg) must be between 1 and 5,000.\n"
         "- Quantity accepts at most 1 decimal place."
     )
     assert "Quantity: just below the minimum (0.9 kg) is rejected" in titles(cases)
@@ -143,14 +143,14 @@ def test_deadline_time_limit_uses_then_clause():
 def test_allowed_values_dates_uniqueness_and_differ():
     found = titles(
         generate(
-            "Form\n- Feed type must be one of Starter, Grower or Finisher.\n"
+            "Form\n- Product category must be one of Electronics, Clothing or Groceries.\n"
             "- Entry date cannot be in the future.\n"
             '- Only one entry per day is allowed; a duplicate shows "Already exists".\n'
             "- Source and destination accounts must be different."
         )
     )
-    assert "Feed type: allowed value 'Grower' is accepted" in found
-    assert "Feed type: value outside the allowed list is rejected" in found
+    assert "Product category: allowed value 'Clothing' is accepted" in found
+    assert "Product category: value outside the allowed list is rejected" in found
     assert "Entry date: tomorrow's date is rejected" in found
     assert "Entry date: impossible calendar date is rejected" in found
     assert "Duplicate record is rejected" in found
@@ -186,7 +186,7 @@ def test_negate():
     assert negate("payment succeeds") is None
 
 
-@pytest.mark.parametrize("name", ["login_lockout", "money_transfer", "feed_entry"])
+@pytest.mark.parametrize("name", ["login_lockout", "money_transfer", "stock_receipt"])
 def test_examples_cover_every_acceptance_criterion(name):
     story = parse_story((EXAMPLES / f"{name}.md").read_text())
     cases = RuleBasedGenerator().generate(story)

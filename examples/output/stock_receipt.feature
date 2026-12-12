@@ -1,53 +1,53 @@
-Feature: Daily feed entry form for a poultry house
+Feature: Daily stock receipt form for a warehouse
   Generated test cases - review before adding to an automated suite.
 
   @TC-001 @AC-1 @high @functional @equivalence_partitioning
-  Scenario: When they select a house, enter the feed type and quantity and save, the entry appears in today's...
-    Given the supervisor is logged in
-    When they select a house, enter the feed type and quantity and save
-    Then the entry appears in today's feed log
+  Scenario: When they select a zone, enter the product category and quantity and save, the entry appears in...
+    Given the clerk is logged in
+    When they select a zone, enter the product category and quantity and save
+    Then the entry appears in today's receipt log
 
   @TC-002 @AC-2 @high @negative @equivalence_partitioning
-  Scenario: House: empty value is rejected
+  Scenario: Zone: empty value is rejected
     Given all other fields contain valid values
-    When I leave 'House' empty
+    When I leave 'Zone' empty
     And I submit the form
-    Then submission is blocked and a validation message says that House is required
+    Then submission is blocked and a validation message says that Zone is required
 
   @TC-003 @AC-3 @high @negative @equivalence_partitioning
-  Scenario: Feed type: empty value is rejected
+  Scenario: Product category: empty value is rejected
     Given all other fields contain valid values
-    When I leave 'Feed type' empty
+    When I leave 'Product category' empty
     And I submit the form
-    Then submission is blocked and a validation message says that Feed type is required
+    Then submission is blocked and a validation message says that Product category is required
 
   @TC-004 @AC-3 @medium @functional @equivalence_partitioning
-  Scenario: Feed type: allowed value 'Starter' is accepted
+  Scenario: Product category: allowed value 'Electronics' is accepted
     Given all other fields contain valid values
-    When I select 'Starter' for 'Feed type'
+    When I select 'Electronics' for 'Product category'
     And I submit the form
-    Then the entry is saved with Feed type = 'Starter'
+    Then the entry is saved with Product category = 'Electronics'
 
   @TC-005 @AC-3 @medium @functional @equivalence_partitioning
-  Scenario: Feed type: allowed value 'Grower' is accepted
+  Scenario: Product category: allowed value 'Clothing' is accepted
     Given all other fields contain valid values
-    When I select 'Grower' for 'Feed type'
+    When I select 'Clothing' for 'Product category'
     And I submit the form
-    Then the entry is saved with Feed type = 'Grower'
+    Then the entry is saved with Product category = 'Clothing'
 
   @TC-006 @AC-3 @medium @functional @equivalence_partitioning
-  Scenario: Feed type: allowed value 'Finisher' is accepted
+  Scenario: Product category: allowed value 'Groceries' is accepted
     Given all other fields contain valid values
-    When I select 'Finisher' for 'Feed type'
+    When I select 'Groceries' for 'Product category'
     And I submit the form
-    Then the entry is saved with Feed type = 'Finisher'
+    Then the entry is saved with Product category = 'Groceries'
 
   @TC-007 @AC-3 @high @negative @equivalence_partitioning
-  Scenario: Feed type: value outside the allowed list is rejected
+  Scenario: Product category: value outside the allowed list is rejected
     Given all other fields contain valid values
-    When I send a value that is not in the list (Starter, Grower, Finisher), e.g. 'Other' (use the API or edit the request if the UI only offers a dropdown)
+    When I send a value that is not in the list (Electronics, Clothing, Groceries), e.g. 'Other' (use the API or edit the request if the UI only offers a dropdown)
     And I submit
-    Then the value is rejected; only Starter, Grower, Finisher are accepted
+    Then the value is rejected; only Electronics, Clothing, Groceries are accepted
 
   @TC-008 @AC-4 @high @negative @equivalence_partitioning
   Scenario: Quantity: empty value is rejected
@@ -113,23 +113,23 @@ Feature: Daily feed entry form for a poultry house
     Then the value is rejected (at most 1 decimal place); it is not silently rounded
 
   @TC-017 @AC-6 @medium @boundary @boundary_value_analysis
-  Scenario: Entry date: today's date is accepted
+  Scenario: Receipt date: today's date is accepted
     Given all other fields contain valid values
-    When I set 'Entry date' to today's date
+    When I set 'Receipt date' to today's date
     And I submit
     Then the entry is accepted
 
   @TC-018 @AC-6 @high @boundary @boundary_value_analysis
-  Scenario: Entry date: tomorrow's date is rejected
+  Scenario: Receipt date: tomorrow's date is rejected
     Given all other fields contain valid values
-    When I set 'Entry date' to tomorrow's date
+    When I set 'Receipt date' to tomorrow's date
     And I submit
-    Then the entry is rejected with a message that Entry date cannot be in the future
+    Then the entry is rejected with a message that Receipt date cannot be in the future
 
   @TC-019 @AC-6 @medium @negative @error_guessing
-  Scenario: Entry date: impossible calendar date is rejected
+  Scenario: Receipt date: impossible calendar date is rejected
     Given all other fields contain valid values
-    When I enter 31/02 of the current year in 'Entry date'
+    When I enter 31/02 of the current year in 'Receipt date'
     And I submit
     Then the date is rejected as invalid; nothing is saved
 
@@ -141,9 +141,9 @@ Feature: Daily feed entry form for a poultry house
     Then the duplicate is rejected and no second record is created; the message "Entry already exists for today" is shown
 
   @TC-021 @AC-8 @high @negative @state_transition
-  Scenario: When the supervisor edits it after 24 hours, the change is rejected because the record is locked
+  Scenario: When the clerk edits it after 24 hours, the change is rejected because the record is locked
     Given an entry was saved
-    When the supervisor edits it after 24 hours
+    When the clerk edits it after 24 hours
     Then the change is rejected because the record is locked
 
   @TC-022 @AC-8 @high @boundary @boundary_value_analysis

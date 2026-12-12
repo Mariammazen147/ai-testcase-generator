@@ -68,12 +68,12 @@ def test_gherkin_steps_without_scenario_lines_are_split_on_new_given():
 
 def test_plain_prose_is_split_into_sentences():
     story = parse_story(
-        "Feed entry\nAs a supervisor I want to log feed. House is required. "
+        "Stock entry\nAs a clerk I want to log stock. Zone is required. "
         "Quantity must be between 1 and 5000."
     )
-    assert story.narrative == "As a supervisor I want to log feed."
+    assert story.narrative == "As a clerk I want to log stock."
     assert [c.text for c in story.criteria] == [
-        "House is required.",
+        "Zone is required.",
         "Quantity must be between 1 and 5000.",
     ]
 
@@ -133,22 +133,22 @@ def test_numeric_range(text, low, high, unit):
 
 def test_numeric_range_ignores_decimal_place_rules_and_plain_text():
     assert rules.numeric_range("Amount accepts at most 2 decimal places") is None
-    assert rules.numeric_range("House is required") is None
+    assert rules.numeric_range("Zone is required") is None
 
 
 def test_precision_rules():
     assert rules.precision("Quantity accepts at most 1 decimal place") == ("Quantity", 1)
     assert rules.precision("Birds count must be a whole number") == ("Birds count", 0)
-    assert rules.precision("House is required") is None
+    assert rules.precision("Zone is required") is None
 
 
 def test_other_rules():
-    assert rules.allowed_values("Feed type must be one of Starter, Grower or Finisher.") == [
-        "Starter",
-        "Grower",
-        "Finisher",
+    assert rules.allowed_values("Product category must be one of Electronics, Clothing or Groceries.") == [
+        "Electronics",
+        "Clothing",
+        "Groceries",
     ]
-    assert rules.is_required("House is required.")
+    assert rules.is_required("Zone is required.")
     assert rules.is_required("Name cannot be empty")
     assert rules.format_rule("Email must be a valid email address") == "email"
     assert rules.format_rule("they submit a valid email and password") is None

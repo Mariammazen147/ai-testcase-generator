@@ -1,30 +1,30 @@
 {
-  "title": "Daily feed entry form for a poultry house",
-  "story": "# Daily feed entry form for a poultry house\n\nAs a farm supervisor, I want to record the feed delivered to each poultry house every day\nso that feed consumption per bird can be tracked.\n\n## Acceptance Criteria\n\n1. Given the supervisor is logged in, when they select a house, enter the feed type and quantity and save, then the entry appears in today's feed log.\n2. House is required.\n3. Feed type is required and must be one of Starter, Grower or Finisher.\n4. Quantity (kg) is required and must be between 1 and 5,000.\n5. Quantity accepts at most 1 decimal place.\n6. Entry date cannot be in the future.\n7. Only one entry per house and feed type per day is allowed; a duplicate shows \"Entry already exists for today\".\n8. Given an entry was saved, when the supervisor edits it after 24 hours, then the change is rejected because the record is locked.",
+  "title": "Daily stock receipt form for a warehouse",
+  "story": "# Daily stock receipt form for a warehouse\n\nAs a warehouse clerk, I want to record the goods received in each storage zone every day\nso that stock levels stay accurate.\n\n## Acceptance Criteria\n\n1. Given the clerk is logged in, when they select a zone, enter the product category and quantity and save, then the entry appears in today's receipt log.\n2. Zone is required.\n3. Product category is required and must be one of Electronics, Clothing or Groceries.\n4. Quantity (kg) is required and must be between 1 and 5,000.\n5. Quantity accepts at most 1 decimal place.\n6. Receipt date cannot be in the future.\n7. Only one entry per zone and product category per day is allowed; a duplicate shows \"Entry already exists for today\".\n8. Given an entry was saved, when the clerk edits it after 24 hours, then the change is rejected because the record is locked.",
   "criteria": [
     {
       "id": "AC-1",
-      "text": "Given the supervisor is logged in, when they select a house, enter the feed type and quantity and save, then the entry appears in today's feed log.",
+      "text": "Given the clerk is logged in, when they select a zone, enter the product category and quantity and save, then the entry appears in today's receipt log.",
       "given": [
-        "the supervisor is logged in"
+        "the clerk is logged in"
       ],
       "when": [
-        "they select a house, enter the feed type and quantity and save"
+        "they select a zone, enter the product category and quantity and save"
       ],
       "then": [
-        "the entry appears in today's feed log"
+        "the entry appears in today's receipt log"
       ]
     },
     {
       "id": "AC-2",
-      "text": "House is required.",
+      "text": "Zone is required.",
       "given": [],
       "when": [],
       "then": []
     },
     {
       "id": "AC-3",
-      "text": "Feed type is required and must be one of Starter, Grower or Finisher.",
+      "text": "Product category is required and must be one of Electronics, Clothing or Groceries.",
       "given": [],
       "when": [],
       "then": []
@@ -45,26 +45,26 @@
     },
     {
       "id": "AC-6",
-      "text": "Entry date cannot be in the future.",
+      "text": "Receipt date cannot be in the future.",
       "given": [],
       "when": [],
       "then": []
     },
     {
       "id": "AC-7",
-      "text": "Only one entry per house and feed type per day is allowed; a duplicate shows \"Entry already exists for today\".",
+      "text": "Only one entry per zone and product category per day is allowed; a duplicate shows \"Entry already exists for today\".",
       "given": [],
       "when": [],
       "then": []
     },
     {
       "id": "AC-8",
-      "text": "Given an entry was saved, when the supervisor edits it after 24 hours, then the change is rejected because the record is locked.",
+      "text": "Given an entry was saved, when the clerk edits it after 24 hours, then the change is rejected because the record is locked.",
       "given": [
         "an entry was saved"
       ],
       "when": [
-        "the supervisor edits it after 24 hours"
+        "the clerk edits it after 24 hours"
       ],
       "then": [
         "the change is rejected because the record is locked"
@@ -73,14 +73,14 @@
   ],
   "cases": [
     {
-      "title": "When they select a house, enter the feed type and quantity and save, the entry appears in today's...",
+      "title": "When they select a zone, enter the product category and quantity and save, the entry appears in...",
       "preconditions": [
-        "The supervisor is logged in."
+        "The clerk is logged in."
       ],
       "steps": [
-        "They select a house, enter the feed type and quantity and save."
+        "They select a zone, enter the product category and quantity and save."
       ],
-      "expected_result": "The entry appears in today's feed log.",
+      "expected_result": "The entry appears in today's receipt log.",
       "priority": "High",
       "type": "functional",
       "technique": "equivalence_partitioning",
@@ -88,15 +88,15 @@
       "id": "TC-001"
     },
     {
-      "title": "House: empty value is rejected",
+      "title": "Zone: empty value is rejected",
       "preconditions": [
         "All other fields contain valid values"
       ],
       "steps": [
-        "Leave 'House' empty",
+        "Leave 'Zone' empty",
         "Submit the form"
       ],
-      "expected_result": "Submission is blocked and a validation message says that House is required.",
+      "expected_result": "Submission is blocked and a validation message says that Zone is required.",
       "priority": "High",
       "type": "negative",
       "technique": "equivalence_partitioning",
@@ -104,15 +104,15 @@
       "id": "TC-002"
     },
     {
-      "title": "Feed type: empty value is rejected",
+      "title": "Product category: empty value is rejected",
       "preconditions": [
         "All other fields contain valid values"
       ],
       "steps": [
-        "Leave 'Feed type' empty",
+        "Leave 'Product category' empty",
         "Submit the form"
       ],
-      "expected_result": "Submission is blocked and a validation message says that Feed type is required.",
+      "expected_result": "Submission is blocked and a validation message says that Product category is required.",
       "priority": "High",
       "type": "negative",
       "technique": "equivalence_partitioning",
@@ -120,15 +120,15 @@
       "id": "TC-003"
     },
     {
-      "title": "Feed type: allowed value 'Starter' is accepted",
+      "title": "Product category: allowed value 'Electronics' is accepted",
       "preconditions": [
         "All other fields contain valid values"
       ],
       "steps": [
-        "Select 'Starter' for 'Feed type'",
+        "Select 'Electronics' for 'Product category'",
         "Submit the form"
       ],
-      "expected_result": "The entry is saved with Feed type = 'Starter'.",
+      "expected_result": "The entry is saved with Product category = 'Electronics'.",
       "priority": "Medium",
       "type": "functional",
       "technique": "equivalence_partitioning",
@@ -136,15 +136,15 @@
       "id": "TC-004"
     },
     {
-      "title": "Feed type: allowed value 'Grower' is accepted",
+      "title": "Product category: allowed value 'Clothing' is accepted",
       "preconditions": [
         "All other fields contain valid values"
       ],
       "steps": [
-        "Select 'Grower' for 'Feed type'",
+        "Select 'Clothing' for 'Product category'",
         "Submit the form"
       ],
-      "expected_result": "The entry is saved with Feed type = 'Grower'.",
+      "expected_result": "The entry is saved with Product category = 'Clothing'.",
       "priority": "Medium",
       "type": "functional",
       "technique": "equivalence_partitioning",
@@ -152,15 +152,15 @@
       "id": "TC-005"
     },
     {
-      "title": "Feed type: allowed value 'Finisher' is accepted",
+      "title": "Product category: allowed value 'Groceries' is accepted",
       "preconditions": [
         "All other fields contain valid values"
       ],
       "steps": [
-        "Select 'Finisher' for 'Feed type'",
+        "Select 'Groceries' for 'Product category'",
         "Submit the form"
       ],
-      "expected_result": "The entry is saved with Feed type = 'Finisher'.",
+      "expected_result": "The entry is saved with Product category = 'Groceries'.",
       "priority": "Medium",
       "type": "functional",
       "technique": "equivalence_partitioning",
@@ -168,15 +168,15 @@
       "id": "TC-006"
     },
     {
-      "title": "Feed type: value outside the allowed list is rejected",
+      "title": "Product category: value outside the allowed list is rejected",
       "preconditions": [
         "All other fields contain valid values"
       ],
       "steps": [
-        "Send a value that is not in the list (Starter, Grower, Finisher), e.g. 'Other' (use the API or edit the request if the UI only offers a dropdown)",
+        "Send a value that is not in the list (Electronics, Clothing, Groceries), e.g. 'Other' (use the API or edit the request if the UI only offers a dropdown)",
         "Submit"
       ],
-      "expected_result": "The value is rejected; only Starter, Grower, Finisher are accepted.",
+      "expected_result": "The value is rejected; only Electronics, Clothing, Groceries are accepted.",
       "priority": "High",
       "type": "negative",
       "technique": "equivalence_partitioning",
@@ -328,12 +328,12 @@
       "id": "TC-016"
     },
     {
-      "title": "Entry date: today's date is accepted",
+      "title": "Receipt date: today's date is accepted",
       "preconditions": [
         "All other fields contain valid values"
       ],
       "steps": [
-        "Set 'Entry date' to today's date",
+        "Set 'Receipt date' to today's date",
         "Submit"
       ],
       "expected_result": "The entry is accepted.",
@@ -344,15 +344,15 @@
       "id": "TC-017"
     },
     {
-      "title": "Entry date: tomorrow's date is rejected",
+      "title": "Receipt date: tomorrow's date is rejected",
       "preconditions": [
         "All other fields contain valid values"
       ],
       "steps": [
-        "Set 'Entry date' to tomorrow's date",
+        "Set 'Receipt date' to tomorrow's date",
         "Submit"
       ],
-      "expected_result": "The entry is rejected with a message that Entry date cannot be in the future.",
+      "expected_result": "The entry is rejected with a message that Receipt date cannot be in the future.",
       "priority": "High",
       "type": "boundary",
       "technique": "boundary_value_analysis",
@@ -360,12 +360,12 @@
       "id": "TC-018"
     },
     {
-      "title": "Entry date: impossible calendar date is rejected",
+      "title": "Receipt date: impossible calendar date is rejected",
       "preconditions": [
         "All other fields contain valid values"
       ],
       "steps": [
-        "Enter 31/02 of the current year in 'Entry date'",
+        "Enter 31/02 of the current year in 'Receipt date'",
         "Submit"
       ],
       "expected_result": "The date is rejected as invalid; nothing is saved.",
@@ -391,12 +391,12 @@
       "id": "TC-020"
     },
     {
-      "title": "When the supervisor edits it after 24 hours, the change is rejected because the record is locked",
+      "title": "When the clerk edits it after 24 hours, the change is rejected because the record is locked",
       "preconditions": [
         "An entry was saved."
       ],
       "steps": [
-        "The supervisor edits it after 24 hours."
+        "The clerk edits it after 24 hours."
       ],
       "expected_result": "The change is rejected because the record is locked.",
       "priority": "High",
@@ -482,11 +482,11 @@
   "provider": "rule-based",
   "notes": [],
   "duplicates_removed": 0,
-  "created_at": "2026-12-12T04:42:14.535728Z",
+  "created_at": "2026-12-12T04:49:19.365001Z",
   "coverage": [
     {
       "criterion_id": "AC-1",
-      "criterion": "Given the supervisor is logged in, when they select a house, enter the feed type and quantity and save, then the entry appears in today's feed log.",
+      "criterion": "Given the clerk is logged in, when they select a zone, enter the product category and quantity and save, then the entry appears in today's receipt log.",
       "case_ids": [
         "TC-001",
         "TC-024",
@@ -496,7 +496,7 @@
     },
     {
       "criterion_id": "AC-2",
-      "criterion": "House is required.",
+      "criterion": "Zone is required.",
       "case_ids": [
         "TC-002"
       ],
@@ -504,7 +504,7 @@
     },
     {
       "criterion_id": "AC-3",
-      "criterion": "Feed type is required and must be one of Starter, Grower or Finisher.",
+      "criterion": "Product category is required and must be one of Electronics, Clothing or Groceries.",
       "case_ids": [
         "TC-003",
         "TC-004",
@@ -539,7 +539,7 @@
     },
     {
       "criterion_id": "AC-6",
-      "criterion": "Entry date cannot be in the future.",
+      "criterion": "Receipt date cannot be in the future.",
       "case_ids": [
         "TC-017",
         "TC-018",
@@ -549,7 +549,7 @@
     },
     {
       "criterion_id": "AC-7",
-      "criterion": "Only one entry per house and feed type per day is allowed; a duplicate shows \"Entry already exists for today\".",
+      "criterion": "Only one entry per zone and product category per day is allowed; a duplicate shows \"Entry already exists for today\".",
       "case_ids": [
         "TC-020",
         "TC-026"
@@ -558,7 +558,7 @@
     },
     {
       "criterion_id": "AC-8",
-      "criterion": "Given an entry was saved, when the supervisor edits it after 24 hours, then the change is rejected because the record is locked.",
+      "criterion": "Given an entry was saved, when the clerk edits it after 24 hours, then the change is rejected because the record is locked.",
       "case_ids": [
         "TC-021",
         "TC-022",

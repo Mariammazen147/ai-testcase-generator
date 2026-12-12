@@ -186,7 +186,7 @@ Interactive docs: `http://localhost:8000/docs`.
 ## Examples
 
 `examples/` has three stories: login with account lockout, money transfer with limits, and a
-poultry-farm daily feed entry form with quantity rules. Their rule-based outputs in every
+warehouse daily stock receipt form with quantity rules. Their rule-based outputs in every
 format are committed in `examples/output/`. Regenerate them with:
 
 ```bash
